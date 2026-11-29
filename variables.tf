@@ -36,3 +36,9 @@ variable "allowed_cidr" {
   type        = string
   default     = null
 }
+
+variable "instance_name" {
+  description = "Name tag of the EC2 instance"
+  type        = string
+  default     = "builder"
+}
