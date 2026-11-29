@@ -118,6 +118,6 @@ resource "aws_instance" "builder" {
   }
 
   tags = {
-    Name = "builder"
+    Name = var.instance_name
   }
 }
