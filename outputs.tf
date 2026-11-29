@@ -21,6 +21,7 @@ output "ssh_key_name" {
 output "ssh_private_key_path" {
   description = "Path to the generated private SSH key (the key itself is never printed)"
   value       = local_sensitive_file.private_key.filename
+  sensitive   = true
 }
 
 output "allowed_cidr" {
