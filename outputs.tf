@@ -38,3 +38,8 @@ output "app_url" {
   description = "URL of the Flask app once its container runs"
   value       = "http://${aws_instance.builder.public_ip}:5001/"
 }
+
+output "argocd_password_command" {
+  description = "Command that prints the Argo CD initial admin password"
+  value       = "ssh -i ${local_sensitive_file.private_key.filename} ec2-user@${aws_instance.builder.public_ip} \"sudo k3s kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo\""
+}

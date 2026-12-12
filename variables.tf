@@ -5,9 +5,9 @@ variable "region" {
 }
 
 variable "instance_type" {
-  description = "EC2 size. t3.micro is free-tier eligible and enough for Docker + this app"
+  description = "EC2 size. t3.medium (4 GB RAM) is needed for Docker + K3s + Argo CD"
   type        = string
-  default     = "t3.micro"
+  default     = "t3.medium"
 }
 
 variable "vpc_id" {
