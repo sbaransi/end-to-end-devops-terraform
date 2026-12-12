@@ -62,7 +62,7 @@ resource "aws_key_pair" "builder_key" {
 }
 
 # ---------------------------------------------------------------------------
-# Security group: SSH (22) and the app (5001) from your IP only
+# Security group: SSH (22), the app (5001) and HTTP (80) from your IP only
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "builder_sg" {
   name        = "builder-sg"
@@ -81,6 +81,14 @@ resource "aws_security_group" "builder_sg" {
     description = "Flask app from my IP"
     from_port   = 5001
     to_port     = 5001
+    protocol    = "tcp"
+    cidr_blocks = [local.allowed_cidr]
+  }
+
+  ingress {
+    description = "HTTP (K3s Traefik ingress) from my IP"
+    from_port   = 80
+    to_port     = 80
     protocol    = "tcp"
     cidr_blocks = [local.allowed_cidr]
   }
