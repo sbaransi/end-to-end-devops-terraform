@@ -44,5 +44,5 @@ chmod 600 /home/ec2-user/.kube/config
 
 # 9. Install Argo CD
 k3s kubectl create namespace argocd
-k3s kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+k3s kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 echo "user-data finished: K3s and Argo CD are installed"
