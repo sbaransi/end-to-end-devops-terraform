@@ -41,6 +41,7 @@ mkdir -p /home/ec2-user/.kube
 cp /etc/rancher/k3s/k3s.yaml /home/ec2-user/.kube/config
 chown -R ec2-user:ec2-user /home/ec2-user/.kube
 chmod 600 /home/ec2-user/.kube/config
+echo 'export KUBECONFIG=/home/ec2-user/.kube/config' >> /home/ec2-user/.bashrc
 
 # 9. Install Argo CD
 k3s kubectl create namespace argocd
