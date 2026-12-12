@@ -5,9 +5,9 @@ variable "region" {
 }
 
 variable "instance_type" {
-  description = "EC2 size. t3.medium (4 GB RAM) is needed for Docker + K3s + Argo CD"
+  description = "EC2 size. c7i-flex.large (4 GB RAM) is needed for Docker + K3s + Argo CD"
   type        = string
-  default     = "t3.medium"
+  default     = "c7i-flex.large"
 }
 
 variable "vpc_id" {
